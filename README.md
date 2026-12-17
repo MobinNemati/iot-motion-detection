@@ -11,12 +11,11 @@ A small project for practicing IoT and computer vision with **Python**, **OpenCV
 - ⏱️ Records entry time, exit time, and duration
 - 🟠 Warning after 30 seconds and 🔴 alert after 60 seconds
 - 📝 Persian text overlay on the video
-- 📲 Optional Telegram messages and photos
 
 ## ⚙️ How It Works
 
 ```text
-Phone camera  ->  OpenCV  ->  YOLO + ByteTrack  ->  Screen / Telegram
+Phone camera  ->  OpenCV  ->  YOLO + ByteTrack  ->  Screen
 ```
 
 The phone streams video over the local network. YOLO detects people, and ByteTrack assigns each one an ID so their time can be measured individually.
@@ -24,7 +23,7 @@ The phone streams video over the local network. YOLO detects people, and ByteTra
 ## 📋 Requirements
 
 - Python 3.10 or newer
-- An Android phone with the **IP Webcam** app
+- An Android phone with the **IP Webcam** app installed (required, used as the camera)
 - Phone and computer on the same Wi-Fi network
 - Internet access for installation and the first run (model download)
 
@@ -44,12 +43,12 @@ python -m venv .venv
 source .venv/bin/activate        # Linux / macOS
 .venv\Scripts\activate           # Windows
 
-pip install -U ultralytics opencv-python pillow arabic-reshaper python-bidi requests "lap>=0.5.12"
+pip install -r requirements.txt
 ```
 
 ### 3. Set up the camera
 
-In the IP Webcam app, tap **Start server**, then put the address it shows into `human_monitor.py`:
+Install the **IP Webcam** app on your phone. Open it, tap **Start server**, and put the address it shows into `human_monitor.py`:
 
 ```python
 CAMERA_URL = "http://192.168.1.3:8080/video"
@@ -62,33 +61,6 @@ python human_monitor.py
 ```
 
 Press `q` in the video window to quit.
-
-## 📲 Telegram (Optional)
-
-1. Create a bot with `@BotFather` and copy its token.
-2. Send your bot a message, then find your `chat.id` at:
-
-   ```text
-   https://api.telegram.org/bot<TOKEN>/getUpdates
-   ```
-
-3. Set the environment variables:
-
-   ```bash
-   # Linux / macOS
-   export TELEGRAM_BOT_TOKEN="..."
-   export TELEGRAM_CHAT_ID="..."
-   export TELEGRAM_PROXY="http://127.0.0.1:PORT"   # optional
-   ```
-
-   ```powershell
-   # Windows PowerShell
-   $env:TELEGRAM_BOT_TOKEN="..."
-   $env:TELEGRAM_CHAT_ID="..."
-   $env:TELEGRAM_PROXY="http://127.0.0.1:PORT"     # optional
-   ```
-
-If the token and chat ID are not set, Telegram stays off.
 
 ## 🔧 Configuration
 
@@ -173,7 +145,6 @@ PERSON_CLASS_ID = 15
 
 ## 🔒 Security and Privacy
 
-- Never write your Telegram token in the code or commit it to Git.
 - Set a username and password in IP Webcam, and use them in the camera URL.
 - If you record other people, let them know.
 
