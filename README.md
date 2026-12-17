@@ -48,7 +48,7 @@ pip install -r requirements.txt
 
 ### 3. Set up the camera
 
-Install the **IP Webcam** app on your phone. Open it, tap **Start server**, and put the address it shows into `human_monitor.py`:
+Install the **IP Webcam** app on your phone. Open it, tap **Start server**, and put the address it shows into `main.py`:
 
 ```python
 CAMERA_URL = "http://192.168.1.3:8080/video"
@@ -57,14 +57,14 @@ CAMERA_URL = "http://192.168.1.3:8080/video"
 ### 4. Run
 
 ```bash
-python human_monitor.py
+python main.py
 ```
 
 Press `q` in the video window to quit.
 
 ## 🔧 Configuration
 
-These values are at the top of `human_monitor.py`:
+These values are at the top of `main.py`:
 
 | Variable | Default | Description |
 |---|---|---|
